@@ -115,7 +115,3 @@ Acesse [http://localhost:3000](http://localhost:3000).
 ## 8. Próxima etapa
 
 Na Entrega 4, o projeto deverá avançar da estrutura inicial para a integração funcional: configurar Better Auth, conectar o PostgreSQL por meio do Prisma, proteger páginas e recursos, implementar operações CRUD, validar os dados no servidor e apresentar feedbacks de carregamento, sucesso e erro.
-
-## 9. Observação sobre esta versão
-
-Esta pasta contém uma versão reduzida e preparada para demonstrar o estágio de desenvolvimento inicial. Ela não substitui nem sobrescreve a versão final integrada do projeto.
