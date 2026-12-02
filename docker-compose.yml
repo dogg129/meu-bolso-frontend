@@ -1,0 +1,16 @@
+# PostgreSQL local para desenvolvimento (opcional se você já tem um Postgres).
+services:
+  db:
+    image: postgres:16
+    container_name: meubolso-db
+    environment:
+      POSTGRES_USER: meubolso
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Defina POSTGRES_PASSWORD no arquivo .env}
+      POSTGRES_DB: meubolso
+    ports:
+      - "5435:5432"
+    volumes:
+      - meubolso-data:/var/lib/postgresql/data
+
+volumes:
+  meubolso-data:

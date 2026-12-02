@@ -1,0 +1,46 @@
+// Modelo inicial do banco de dados do Meu Bolso.
+// Esta estrutura representa o planejamento da relação entre usuário,
+// categorias e movimentações. As migrations e a conexão funcional serão
+// desenvolvidas na etapa de integração com PostgreSQL e Better Auth.
+
+generator client {
+  provider = "prisma-client"
+  output   = "../src/generated/prisma"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+enum TransactionType {
+  INCOME
+  EXPENSE
+}
+
+model User {
+  id           String        @id @default(uuid())
+  name         String
+  email        String        @unique
+  categories   Category[]
+  transactions Transaction[]
+}
+
+model Category {
+  id           String        @id @default(uuid())
+  name         String
+  userId       String
+  user         User          @relation(fields: [userId], references: [id])
+  transactions Transaction[]
+}
+
+model Transaction {
+  id          String          @id @default(uuid())
+  description String
+  type        TransactionType
+  amount      Decimal         @db.Decimal(14, 2)
+  date        DateTime        @db.Date
+  userId      String
+  categoryId  String
+  user        User            @relation(fields: [userId], references: [id])
+  category    Category        @relation(fields: [categoryId], references: [id])
+}
