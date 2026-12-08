@@ -39,7 +39,7 @@ export function CategoryForm({
           </p>
         ) : null}
       </Field>
-      <div className="flex gap-2">
+      <div className="flex gap-2 sm:pt-8">
         <SubmitButton>{editing ? "Salvar" : "Adicionar categoria"}</SubmitButton>
         {editing ? (
           <Link href="/categories" className={buttonVariants({ variant: "outline" })}>

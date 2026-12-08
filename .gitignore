@@ -48,16 +48,6 @@ next-env.d.ts
 # prisma client gerado (rode: npx prisma generate)
 /src/generated/prisma
 
-# private delivery and internal documentation
-/ENTREGA_FINAL_MEUBOLSO/
-/DOCUMENTACAO/
-/GUIA_DE_EXECUCAO.md
-/GUIA_DE_ESTUDO.md
-/CHECKLIST_APRESENTACAO.md
-/AGENTS.md
-/PROMPT_PARA_CLOUD.md
-/RELATORIO_DA_ENTREGA.md
-/SHA256.txt
 
 # local database exports and backups
 *.dump
