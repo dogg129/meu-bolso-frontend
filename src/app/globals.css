@@ -121,6 +121,10 @@
   * {
     @apply border-border outline-ring/50;
     }
+  input[type="password"]::-ms-reveal,
+  input[type="password"]::-ms-clear {
+    display: none;
+  }
   body {
     @apply bg-background text-foreground;
     }
