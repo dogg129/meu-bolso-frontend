@@ -33,9 +33,6 @@ const formSchema = z
       .min(PASSWORD_MIN, "A senha deve ter pelo menos 8 caracteres.")
       .max(PASSWORD_MAX, "A senha deve ter no máximo 128 caracteres."),
     confirmPassword: z.string().min(1, "Confirme sua senha."),
-    terms: z.boolean().refine((value) => value === true, {
-      message: "Aceite os Termos de Uso e a Política de Privacidade.",
-    }),
   })
   .refine((data) => data.password === data.confirmPassword, {
     message: "As senhas não coincidem.",
@@ -57,7 +54,6 @@ export default function RegisterForm() {
       email: "",
       password: "",
       confirmPassword: "",
-      terms: false,
     },
   })
 
@@ -68,7 +64,6 @@ export default function RegisterForm() {
         name: data.name,
         email: data.email,
         password: data.password,
-        termsAccepted: data.terms,
       }
       await authClient.signUp.email(
         signUpData,
@@ -196,48 +191,6 @@ export default function RegisterForm() {
                     >
                       {showConfirmation ? <EyeOffIcon /> : <EyeIcon />}
                     </button>
-                  </div>
-                  {fieldState.invalid && (
-                    <FieldError errors={[fieldState.error]} />
-                  )}
-                </Field>
-              )}
-            />
-            <Controller
-              name="terms"
-              control={form.control}
-              render={({ field, fieldState }) => (
-                <Field data-invalid={fieldState.invalid}>
-                  <div className="flex items-start gap-2 text-sm leading-6">
-                    <input
-                      id="form-register-terms"
-                      type="checkbox"
-                      className="mt-1 size-4 shrink-0 accent-primary"
-                      checked={field.value}
-                      onChange={(event) => field.onChange(event.target.checked)}
-                      onBlur={field.onBlur}
-                      ref={field.ref}
-                      aria-label="Concordo com os Termos de Uso e a Política de Privacidade."
-                      aria-required="true"
-                      aria-invalid={fieldState.invalid}
-                    />
-                    <p>
-                      <label htmlFor="form-register-terms">Concordo com os</label>{" "}
-                      <Link
-                        href="/terms"
-                        className="text-primary underline underline-offset-4"
-                      >
-                        Termos de Uso
-                      </Link>{" "}
-                      <label htmlFor="form-register-terms">e a</label>{" "}
-                      <Link
-                        href="/privacy"
-                        className="text-primary underline underline-offset-4"
-                      >
-                        Política de Privacidade
-                      </Link>
-                      <label htmlFor="form-register-terms">.</label>
-                    </p>
                   </div>
                   {fieldState.invalid && (
                     <FieldError errors={[fieldState.error]} />

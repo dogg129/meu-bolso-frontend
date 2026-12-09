@@ -30,14 +30,6 @@ export default async function HomePage() {
           Criar conta
         </Link>
       </div>
-      <nav aria-label="Documentos legais" className="flex flex-wrap justify-center gap-4 text-sm">
-        <Link href="/terms" className="text-muted-foreground underline underline-offset-4">
-          Termos de Uso
-        </Link>
-        <Link href="/privacy" className="text-muted-foreground underline underline-offset-4">
-          Política de Privacidade
-        </Link>
-      </nav>
     </main>
   )
 }

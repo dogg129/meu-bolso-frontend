@@ -26,7 +26,6 @@ Cada usuário possui dados isolados dos demais. A aplicação não realiza trans
 
 - Cadastro e login com email e senha
 - Logout pela área autenticada
-- Aceite dos Termos de Uso e da Política de Privacidade no cadastro
 - Dashboard com:
   - saldo geral
   - receitas e despesas gerais
@@ -39,7 +38,6 @@ Cada usuário possui dados isolados dos demais. A aplicação não realiza trans
 - Filtros por período, categoria e tipo
 - Navegação responsiva para desktop e celular
 - Tema claro e tema escuro
-- Páginas públicas de Termos de Uso e Política de Privacidade
 
 ## Tecnologias
 
@@ -181,8 +179,6 @@ meu-bolso/
 | `/transactions/new` | Nova movimentação |
 | `/transactions/[id]/edit` | Edição e exclusão de movimentação |
 | `/categories` | Cadastro e gerenciamento de categorias |
-| `/terms` | Termos de Uso |
-| `/privacy` | Política de Privacidade |
 
 ## Segurança e isolamento dos dados
 

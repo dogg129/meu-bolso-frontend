@@ -1,4 +1,3 @@
-import Link from "next/link"
 import { ChartIcon, ShieldIcon, TargetIcon } from "@/components/icons"
 import { Logo } from "@/components/logo"
 
@@ -15,14 +14,6 @@ export function AuthShell({ children }: { children: React.ReactNode }) {
       <div className="flex flex-col gap-6">
         <Logo />
         {children}
-        <nav aria-label="Documentos legais" className="flex justify-center gap-4 text-sm">
-          <Link href="/terms" className="text-muted-foreground underline underline-offset-4">
-            Termos de Uso
-          </Link>
-          <Link href="/privacy" className="text-muted-foreground underline underline-offset-4">
-            Política de Privacidade
-          </Link>
-        </nav>
       </div>
       <div className="hidden rounded-3xl bg-accent p-10 lg:block">
         <p className="text-sm font-semibold tracking-wider text-primary uppercase">

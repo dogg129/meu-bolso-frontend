@@ -1,35 +1,10 @@
 import { betterAuth } from "better-auth"
-import { APIError, createAuthMiddleware } from "better-auth/api"
 import { prismaAdapter } from "better-auth/adapters/prisma"
 import { nextCookies } from "better-auth/next-js"
 import { prisma } from "@/lib/prisma"
 import { DEFAULT_CATEGORIES } from "@/lib/category-style"
 import { logError } from "@/lib/log"
 import { PASSWORD_MAX, PASSWORD_MIN } from "@/lib/password-rules"
-
-const legalAcceptancePlugin = {
-  id: "legal-acceptance",
-  hooks: {
-    before: [
-      {
-        matcher: (context: { path?: string }) =>
-          context.path === "/sign-up/email",
-        handler: createAuthMiddleware(async (context) => {
-          if (
-            !context.body ||
-            typeof context.body !== "object" ||
-            context.body.termsAccepted !== true
-          ) {
-            throw new APIError("BAD_REQUEST", {
-              message:
-                "Aceite os Termos de Uso e a Política de Privacidade.",
-            })
-          }
-        }),
-      },
-    ],
-  },
-}
 
 export const auth = betterAuth({
   database: prismaAdapter(prisma, {
@@ -62,5 +37,5 @@ export const auth = betterAuth({
   },
   // nextCookies: permite que o Better Auth grave/apague cookies dentro de
   // Server Actions (como o logout). Deve ser o ÚLTIMO plugin da lista.
-  plugins: [legalAcceptancePlugin, nextCookies()],
+  plugins: [nextCookies()],
 })
